@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { isUtf8 } from 'node:buffer';
 import { readFileSync, statSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { format, MAX_INPUT_LENGTH, minify, validate } from '../src/index.js';
@@ -34,12 +35,17 @@ function main() {
     return stop(HELP, 2);
   }
   if (file && statSync(file).size > MAX_INPUT_LENGTH) return stop('File is too large', 2);
-  const text = readFileSync(file ?? 0, 'utf8').replace(/^\uFEFF/, '');
+  const bytes = readFileSync(file ?? 0);
+  // Decoding would replace invalid bytes, and so change values without a word.
+  if (!isUtf8(bytes)) return stop('Error: Input is not valid UTF-8', 2);
+  const text = bytes.toString('utf8').replace(/^\uFEFF/, '');
   const options = { allowDuplicateKeys: values['allow-duplicates'] };
   const result = validate(text, options);
   if (!result.valid) return stop(`Invalid JSON: ${result.error}`, 1);
   if (command === 'validate') return console.log('Valid JSON');
-  const indent = values.indent === 'tab' ? 'tab' : Number(values.indent);
+  // Number() alone would also take '' as 0 and 0x3 as 3. format() refuses NaN.
+  const spaces = /^\d{1,2}$/.test(values.indent) ? Number(values.indent) : Number.NaN;
+  const indent = values.indent === 'tab' ? 'tab' : spaces;
   console.log(command === 'minify' ? minify(text, options) : format(text, { ...options, indent }));
 }
 

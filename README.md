@@ -42,6 +42,7 @@ validate('[1,]'); // { valid: false, error: '…', line: 1, column: 4 }
 
 - Input is limited to 50 million characters and 500 nesting levels. The library accepts `maxLength` and `maxDepth` to change this.
 - Only strict RFC 8259 JSON is accepted. Comments and trailing commas are errors.
+- The command line refuses input that is not valid UTF-8, because decoding it would alter your values.
 - Error messages can include a key name from your input, so take care when logging them.
 
 See [SECURITY.md](SECURITY.md) to report a vulnerability and [CONTRIBUTING.md](CONTRIBUTING.md) to contribute.

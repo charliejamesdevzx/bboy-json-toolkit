@@ -9,7 +9,7 @@ Unlike `JSON.parse` followed by `JSON.stringify`, it never changes your values: 
 Requires Node.js 22 or later.
 
 ```bash
-npm install --global github:charliejamesdevzx/bboy-json-toolkit#v1.0.0
+npm install --global github:charliejamesdevzx/bboy-json-toolkit#v1.0.1
 ```
 
 ## Command line

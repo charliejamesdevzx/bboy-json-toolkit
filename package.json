@@ -1,6 +1,6 @@
 {
   "name": "bboy-json-toolkit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Validate, format and minify JSON locally, with precise error positions and duplicate-key detection.",
   "keywords": [
     "json",
